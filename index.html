@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Get in touch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0b0b0b;--muted:#5b5b5b;--line:#d9d9d9;--accent:#00a86b;--soft:#e8f7f0;--err:#c62828}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.card{background:var(--bg);width:100%;max-width:560px;border-radius:18px;padding:32px 28px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+h1{font-size:32px;line-height:1.05;margin:0 0 6px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 24px}
+.steps{display:flex;gap:8px;margin-bottom:8px}
+.steps span{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.steps span.on{background:var(--accent)}
+.label{font-size:14px;color:var(--muted);margin-bottom:20px}
+fieldset{border:0;padding:0;margin:0;display:none}
+fieldset.active{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+legend{font-size:22px;font-weight:800;margin-bottom:16px;padding:0}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,168,107,.2)}
+.bad{border-color:var(--err)!important}
+.msg{color:var(--err);font-size:13px;min-height:18px;margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:18px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+button{font:inherit;font-weight:600;min-height:48px;padding:0 24px;border-radius:999px;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#back{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+#back[hidden]{display:block;visibility:hidden}
+#next{background:var(--ink);color:#fff;margin-left:auto}
+#next:disabled{opacity:.5;cursor:wait}
+.review{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:16px}
+.review div{display:flex;gap:8px}.review b{min-width:84px}
+.done{text-align:center;display:none}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div id="formWrap">
+    <h1>Get in touch</h1>
+    <p class="sub">Three quick steps. Takes about a minute.</p>
+    <div class="steps"><span class="on"></span><span></span><span></span></div>
+    <div class="label" id="stepLabel">Step 1 of 3</div>
+
+    <form id="f" novalidate>
+      <fieldset class="active">
+        <legend>About you</legend>
+        <label for="name">Full name</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <div class="msg"></div>
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <div class="msg"></div>
+        <label for="company">Company <small>(optional)</small></label>
+        <input id="company" name="company" autocomplete="organization">
+      </fieldset>
+
+      <fieldset>
+        <legend>What you need</legend>
+        <label for="service">Service</label>
+        <select id="service" name="service" required>
+          <option value="">Choose one…</option>
+          <option>Website design & development</option>
+          <option>GEO / AI visibility</option>
+          <option>Agentic web</option>
+          <option>Performance marketing</option>
+          <option>Something else</option>
+        </select>
+        <div class="msg"></div>
+        <label for="budget">Budget</label>
+        <select id="budget" name="budget">
+          <option value="">Not sure yet</option>
+          <option>Under 50k SEK</option>
+          <option>50k–150k SEK</option>
+          <option>150k–500k SEK</option>
+          <option>500k+ SEK</option>
+        </select>
+        <label for="timeline">Timeline</label>
+        <select id="timeline" name="timeline">
+          <option value="">Flexible</option>
+          <option>As soon as possible</option>
+          <option>Within 3 months</option>
+          <option>3–6 months</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Anything else?</legend>
+        <label for="message">Tell us a bit more</label>
+        <textarea id="message" name="message" required></textarea>
+        <div class="msg"></div>
+        <label class="check"><input type="checkbox" id="consent" name="consent" required> I agree that my details are stored so you can contact me.</label>
+        <div class="msg" id="consentMsg"></div>
+        <div class="review" id="review"></div>
+      </fieldset>
+
+      <div class="msg" id="serverMsg"></div>
+      <div class="nav">
+        <button type="button" id="back" hidden>Back</button>
+        <button type="submit" id="next">Next</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="done" id="done">
+    <div class="tick">✓</div>
+    <h1>Thanks!</h1>
+    <p class="sub">We've got your details and will reply to <b id="doneEmail"></b> shortly.</p>
+  </div>
+</main>
+
+<script>
+{
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbw5aG5j6OazFy0FgshvycWvTwAjiKeCaQjnNCyQJXk1rt0FRXbxHAyOjjj7VybmKiBz/exec';
+  const f = document.getElementById('f');
+  const sets = [...f.querySelectorAll('fieldset')];
+  const bars = [...document.querySelectorAll('.steps span')];
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  const stepLabel = document.getElementById('stepLabel');
+  const serverMsg = document.getElementById('serverMsg');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let step = 0;
+
+  function show(i) {
+    step = i;
+    sets.forEach((s, n) => s.classList.toggle('active', n === i));
+    bars.forEach((b, n) => b.classList.toggle('on', n <= i));
+    stepLabel.textContent = 'Step ' + (i + 1) + ' of ' + sets.length;
+    back.hidden = i === 0;
+    next.textContent = i === sets.length - 1 ? 'Submit' : 'Next';
+    if (i === sets.length - 1) renderReview();
+    const first = sets[i].querySelector('input,select,textarea');
+    if (first) first.focus();
+  }
+
+  function setErr(el, text) {
+    el.classList.toggle('bad', !!text);
+    const m = el.type === 'checkbox' ? document.getElementById('consentMsg') : el.nextElementSibling;
+    if (m && m.classList.contains('msg')) m.textContent = text || '';
+  }
+
+  function validate(i) {
+    let ok = true;
+    sets[i].querySelectorAll('[required]').forEach(el => {
+      let err = '';
+      if (el.type === 'checkbox') { if (!el.checked) err = 'Please tick the box to continue.'; }
+      else if (!el.value.trim()) err = 'This field is required.';
+      else if (el.type === 'email' && !emailRe.test(el.value.trim())) err = 'Please enter a valid email address.';
+      setErr(el, err);
+      if (err && ok) { ok = false; el.focus(); }
+    });
+    return ok;
+  }
+
+  function data() {
+    const d = Object.fromEntries(new FormData(f));
+    d.consent = document.getElementById('consent').checked;
+    return d;
+  }
+
+  function renderReview() {
+    const d = data();
+    const rows = [['Name', d.name], ['Email', d.email], ['Company', d.company], ['Service', d.service]];
+    const box = document.getElementById('review');
+    box.textContent = '';
+    rows.forEach(([k, v]) => {
+      const r = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = k;
+      const s = document.createElement('span'); s.textContent = v || '—';
+      r.append(b, s); box.append(r);
+    });
+  }
+
+  f.addEventListener('input', e => { if (e.target.classList.contains('bad')) setErr(e.target, ''); });
+  back.addEventListener('click', () => show(step - 1));
+
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    serverMsg.textContent = '';
+    if (!validate(step)) return;
+    if (step < sets.length - 1) return show(step + 1);
+
+    const d = data();
+    next.disabled = true; next.textContent = 'Sending…';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(d)
+    }).then(() => {
+      document.getElementById('formWrap').style.display = 'none';
+      document.getElementById('doneEmail').textContent = d.email;
+      document.getElementById('done').style.display = 'block';
+    }).catch(() => {
+      serverMsg.textContent = 'Could not send. Please check your connection and try again.';
+      next.disabled = false; next.textContent = 'Submit';
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') {
+      e.preventDefault(); f.requestSubmit();
+    }
+  });
+}
+</script>
+</body>
+</html>
